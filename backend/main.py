@@ -1,5 +1,4 @@
-from fastapi import FastAPI
-from httpx import request
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from services.rag_service import RAGService
 from fastapi.middleware.cors import CORSMiddleware
@@ -32,10 +31,10 @@ def root():
 @app.post("/load_repo")
 def load_repo(data: RepoRequest):
     try:
-         rag_service.load_repo(data.repo_url)
-         return {"message": f"Repository {data.repo_url} loaded successfully"}
+        rag_service.load_repo(data.repo_url)
+        return {"message": f"Repository {data.repo_url} loaded successfully"}
     except Exception as e:
-        return {"error": str(e)}
+        raise HTTPException(status_code=400, detail=str(e))
 
 @app.post("/ask")
 def ask_question(request: QuestionRequest):
@@ -43,4 +42,4 @@ def ask_question(request: QuestionRequest):
         answer = rag_service.ask(request.question)
         return {"answer": answer}
     except Exception as e:
-        return {"error": str(e)}
+        raise HTTPException(status_code=400, detail=str(e))
