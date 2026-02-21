@@ -1,7 +1,19 @@
-
-.env
-data/
-venv/
-app/__pycache__/
-
+# Python
+__pycache__/
 *.pyc
+*.pyo
+*.pyd
+venv/
+.env
+
+# Node
+node_modules/
+dist/
+build/
+
+# Vite
+frontend/dist
+
+# OS
+.DS_Store
+Thumbs.db
